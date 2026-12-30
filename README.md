@@ -4,6 +4,12 @@ Can you simplify a shipping calculator without changing a single fee? You'll che
 an agent's explanation, write tests for what the code does today, and make one
 small refactor. Finish with two commits that a teammate can review separately.
 
+**[Try the live demo](https://yugavardhank.github.io/shipping-fee-lab/)**
+before you clone. Choose **500 g boundary**, run the checks, then switch on
+**Introduce a boundary bug** and run them again. Which checks notice the fee
+change? The demo loads Python through Pyodide and runs the repository's code
+in your browser. The switch changes only the browser's working copy.
+
 **Already cloned the project?** Run `python app.py` from the project folder
 to see six shipping fees. Use `python3 app.py` if your system calls Python
 `python3`. No packages are required.
