@@ -41,3 +41,13 @@ with a GitHub no-reply address.
   and the private brief. The brief is ignored.
 
 ## One thing I would change
+
+I’d ask a developer who has never used a coding agent to try the tutorial
+with a fresh clone and an hour to spare. I’d watch without coaching and
+note where they hesitate, especially when deciding whether to accept an
+edit. Can they spot a missing boundary case and commit the tests before
+letting the agent change the function?
+
+At the end, I’d ask them to show me what convinced them the fees stayed
+the same. I’d rewrite the first step where they needed help and try it
+again with another beginner.
