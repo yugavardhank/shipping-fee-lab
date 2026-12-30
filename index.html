@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shipping Fee Lab · Python playground</title>
+<link rel="stylesheet" href="web/style.css">
+<script defer src="web/app.js"></script>
+</head>
+<body>
+<header><nav>
+  <strong><svg width="34" height="36" viewBox="0 0 34 36" fill="#ff652f" stroke="#22241f" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M17 2 32 10V26L17 34 2 26V10Z"/><path fill="none" d="M2 10 17 18 32 10M17 18V34M9 6 24 14V21"/></svg>Shipping Fee Lab</strong>
+  <a href="https://github.com/yugavardhank/shipping-fee-lab#the-hour">Tutorial ↗</a>
+  <a href="https://github.com/yugavardhank/shipping-fee-lab">GitHub ↗</a>
+</nav></header>
+<main>
+  <section class="intro">
+    <div><small id="status" role="status">Loading Python…</small>
+    <h1>Calculate shipping<span>.</span></h1>
+    <p>Try an order, change one line of Python and see what the tests catch.</p></div>
+    <img src="web/parcel.svg" alt="">
+  </section>
+  <div id="error" hidden role="alert">Python couldn’t load. Check your connection and <a href="">reload the lab</a>.</div>
+  <div class="columns">
+    <form id="order" class="card">
+      <div class="row"><h2>Order details</h2><button type="reset">↺ Reset</button></div>
+      <div class="inputs">
+        <label>Parcel weight<div class="input"><input name="weight" type="number" required min="1" max="30000" value="1000" aria-label="Parcel weight in grams">g</div></label>
+        <label>Order value<div class="input">₹<input name="value" type="number" required min="0" value="3000" aria-label="Order value in rupees"></div></label>
+      </div>
+      <fieldset><legend>Destination</legend><div class="choices">
+        <label><input type="radio" name="destination" value="local">Local</label>
+        <label><input type="radio" name="destination" value="national" checked>National</label>
+        <label><input type="radio" name="destination" value="remote">Remote</label>
+      </div></fieldset>
+      <fieldset><legend>Delivery speed</legend><div class="choices">
+        <label><input type="radio" name="speed" value="standard">Standard</label>
+        <label><input type="radio" name="speed" value="express" checked>Express</label>
+      </div></fieldset>
+      <div id="hint" role="status"></div>
+    </form>
+    <section class="receipt card" aria-live="polite">
+      <div class="row"><small>Shipping fee</small><span class="barcode" aria-hidden="true"></span></div>
+      <output id="total">…</output>
+      <div id="summary">Starting calculator…</div>
+      <div id="lines"></div>
+    </section>
+  </div>
+  <div class="samples"><b>Try an example</b><button data-order="500,local,standard,100">500 g boundary</button><button data-order="5001,local,standard,800">Heavy parcel</button><button data-order="2500,national,standard,2400">Free shipping</button><button data-order="2500,remote,standard,2400">Remote area</button></div>
+  <section class="card lab">
+    <div class="row"><div><h2>Test the change</h2><p>Compare the working function with the frozen original.</p></div>
+    <button id="run" disabled>▶ &nbsp; Run checks</button></div>
+    <div class="experiment">
+      <label><input id="bug" type="checkbox" role="switch" disabled>Introduce a boundary bug</label>
+      <span>Switch on to price a 500 g parcel with <code>&lt;</code> instead of <code>≤</code>.</span>
+    </div>
+    <div class="columns code">
+      <article><div class="row"><b>Original</b>original_fees.py</div><pre id="original"></pre></article>
+      <article><div class="row"><b>Working copy</b>fees.py</div><pre id="current"></pre></article>
+    </div>
+    <button id="expand" aria-expanded="false" disabled>Show full functions ↓</button>
+    <div id="result" role="status">Run the two starter tests and 10,960 comparison cases.</div>
+    <pre id="details" hidden></pre>
+  </section>
+  <footer>Runs in your browser with Python and Pyodide. <a href="https://github.com/yugavardhank/shipping-fee-lab#the-hour">Start the one-hour exercise ↗</a></footer>
+</main>
+</body></html>
