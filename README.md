@@ -1,36 +1,161 @@
 # First hour with a coding agent
 
-Simplify the shipping calculation without changing any fees. Use Python 3.8+
-from this folder. No packages or setup are needed.
+Can you simplify a shipping calculator without changing a single fee? You'll check
+an agent's explanation, write tests for what the code does today, and make one
+small refactor. Finish with two commits that a teammate can review separately.
+
+## Set up once
+
+You'll need Git, Python 3.10 or newer, and a terminal. The lab uses only the
+Python standard library. For the agent steps, have Node.js with npm and a
+ChatGPT account with Codex access or a configured API key.
+
+**macOS or Linux**
 
 ```sh
+git clone https://github.com/yugavardhank/shipping-fee-lab.git
+cd shipping-fee-lab
+python3 -m venv .venv
+source .venv/bin/activate
+python app.py
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone https://github.com/yugavardhank/shipping-fee-lab.git
+cd shipping-fee-lab
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python app.py
+```
+
+Expect six orders. If Windows blocks activation, use
+`.\.venv\Scripts\python.exe` in place of `python` throughout.
+If `python` is missing, try `py -m venv .venv` with Python 3.10+.
+
+**Start Codex** in a second terminal in the same project folder. Keep the
+first terminal for Git and Python. Skip installation if Codex is installed.
+
+```sh
+npm install -g @openai/codex
+codex login
+codex
+```
+
+Follow the browser sign-in. If it fails, run `codex login status` and check
+the [Codex CLI guide](https://developers.openai.com/codex/cli/).
+Paste the quoted prompts into Codex. Run command blocks in your own terminal.
+Review proposed edits before accepting them. Never put secrets, credentials
+or customer data into an agent. Use the fictional orders here.
+
+## The hour
+
+### 1. Establish a baseline (0–5 min)
+
+```sh
+git status --short
 python app.py
 python -m unittest
 python check.py
 ```
 
-The app prints five sample orders. The two starter tests leave most rules
-uncovered. The checker compares 990 orders with a frozen copy of the original.
-It samples each threshold and its immediate neighbours across every destination
-and speed. Passing the check only establishes agreement on those inputs.
+Expect a clean working tree, fees of 40, 140, 160, 210, 130 and 0 rupees,
+two passing tests and `10960 cases ran. 0 mismatches.`
+If you see zero tests or a missing file, check that your terminal is in
+`shipping-fee-lab` beside `app.py`. Resolve any baseline failure before editing.
 
-## Your first change
+### 2. Check the explanation (5–15 min)
 
-1. Ask the agent to explain `shipping_fee` in `shipping.py` without editing it.
-   Trace the last two sample orders by hand. What explains the difference?
-2. Ask for tests in `test_shipping.py` that capture today's fees. Review the
-   expected amounts yourself. Keep `shipping.py` unchanged until the tests pass.
-3. Find every weight and value cutoff. Check one unit below, exactly at and
-   one unit above each cutoff. Which cases are missing from the tests?
-4. Ask for one small simplification at a time. Run both checks after each edit.
-   Preserve any surprising rule and write a question for the product owner.
-5. Review `git diff`, then stage and commit the tests and simplified function.
+> Read shipping/fees.py. Explain shipping_fee in plain language without
+> editing files. Point to the branches that decide the first and third
+> examples in app.py. List any assumptions separately.
 
-Leave `frozen_shipping.py` and `check.py` unchanged throughout.
+Read those branches yourself. At 500 g, the first order costs 40.
+For the third, add 70 for weight, 30 for destination and 60 for speed.
+Does the explanation give 160? If it disagrees, ask the agent to trace
+the exact comparisons in order. Use the source to settle the question.
 
-## Order format
+### 3. Capture today's behaviour (15–30 min)
 
-The exercise assumes valid input. Each order has a positive integer weight
-in grams (`weight_g`), a nonnegative whole-rupee value (`value_rs`),
-a `destination` of `local`, `national` or `remote`, and a `speed` of
-`standard` or `express`. The result is a whole number of rupees.
+> Edit only tests/test_fees.py. Keep the starter tests. Add unittest cases
+> for the current fees just below, at and above each cutoff, the next
+> started kilogram, combinations of destination and speed, and invalid inputs.
+> Use explicit expected values. Explain each expected result. Flag surprises
+> without changing the calculator or importing the frozen implementation.
+
+```sh
+git diff
+python -m unittest
+```
+
+Expect more than two passing tests and changes only in the test file.
+Look for 5000, 5001, 6000 and 6001 g. Check the lowest and highest allowed
+weights as well. Do invalid cases assert the exception type? If a test fails,
+trace the original code before correcting the expectation. Never edit
+`shipping/original_fees.py` or `check.py`.
+
+### 4. Commit the tests (30–35 min)
+
+```sh
+git add tests/test_fees.py
+git diff --cached
+git commit -m "Capture current shipping fees and errors"
+git status --short
+```
+
+Expect a test-only commit and a clean working tree. If the staged diff
+includes another file, run `git restore --staged -- path/to/file` with
+its actual path before committing. This keeps the edits on disk.
+
+### 5. Challenge the plan (35–50 min)
+
+> Plan a small simplification of shipping/fees.py. Do not edit yet.
+> What could change by accident? Which tests protect each step?
+
+Expect a short plan tied to specific tests. Challenge its scope.
+
+> Which step can we drop? Keep the signature and exception types.
+> Avoid new dependencies. Show me the smallest useful step and wait.
+
+> Apply only that step in shipping/fees.py. Preserve every fee and error.
+> Never import original_fees. Stop for review.
+
+```sh
+python -m unittest
+python check.py
+git diff
+```
+
+Expect the same results and a smaller or clearer branch. If a check fails,
+use the first failing order to trace the change. To discard unwanted
+unstaged edits to the calculator, inspect the diff first, then run
+`git restore -- shipping/fees.py`. This discards all unstaged work in that file.
+Repeat one step at a time while time permits.
+
+### 6. Review and commit (50–60 min)
+
+```sh
+python -m unittest
+python check.py
+git diff --check
+git diff
+```
+
+Expect passing tests, zero mismatches and only the intended changes to
+`shipping/fees.py`. The comparison samples inputs and cannot prove equivalence.
+If anything changed unexpectedly, stop and revisit step 5.
+
+Raise this question in review before changing policy. **Should a remote order
+still pay an area fee when it qualifies for free standard shipping?**
+
+```sh
+git add shipping/fees.py
+git diff --cached
+git commit -m "Simplify shipping fees while preserving behaviour"
+git log -2 --oneline
+```
+
+Expect the refactor above the tests. To undo a committed refactor on a
+clean branch, verify the latest commit first and use `git revert HEAD`.
+See [the four-week programme](PROGRAM.md) for the next exercise.
