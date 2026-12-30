@@ -4,6 +4,13 @@ Can you simplify a shipping calculator without changing a single fee? You'll che
 an agent's explanation, write tests for what the code does today, and make one
 small refactor. Finish with two commits that a teammate can review separately.
 
+**Already cloned the project?** Run `python app.py` from the project folder
+to see six shipping fees. Use `python3 app.py` if your system calls Python
+`python3`. No packages are required.
+
+For facilitators, see the [four-week programme](PROGRAM.md) and the
+[build and verification notes](NOTES.md).
+
 ## Set up once
 
 You'll need Git, Python 3.10 or newer, and a terminal. The lab uses only the
@@ -45,7 +52,10 @@ codex
 
 Follow the browser sign-in. If it fails, run `codex login status` and check
 the [Codex CLI guide](https://developers.openai.com/codex/cli/).
-Paste the quoted prompts into Codex. Run command blocks in your own terminal.
+Codex can read files, edit them and run commands in the folder you opened.
+Paste one quoted prompt at a time into Codex and wait for its response.
+Run command blocks in your own terminal. If Git opens a scrolling view,
+press `q` to return to the prompt.
 Review proposed edits before accepting them. Never put secrets, credentials
 or customer data into an agent. Use the fictional orders here.
 
@@ -107,6 +117,9 @@ git status --short
 Expect a test-only commit and a clean working tree. If the staged diff
 includes another file, run `git restore --staged -- path/to/file` with
 its actual path before committing. This keeps the edits on disk.
+If Git asks who you are, set your name and an approved commit email in this
+clone with `git config user.name "Your Name"` and
+`git config user.email "you@example.com"`. Replace both examples, then retry.
 
 ### 5. Challenge the plan (35–50 min)
 
@@ -117,6 +130,13 @@ Expect a short plan tied to specific tests. Challenge its scope.
 
 > Which step can we drop? Keep the signature and exception types.
 > Avoid new dependencies. Show me the smallest useful step and wait.
+
+If the plan still feels too broad, give Codex a concrete limit.
+
+> Limit the plan to flattening the nested weight checks into a single
+> if/elif chain. Leave destination, speed and order value alone. Wait for review.
+
+Once you understand the proposed change, approve one step.
 
 > Apply only that step in shipping/fees.py. Preserve every fee and error.
 > Never import original_fees. Stop for review.

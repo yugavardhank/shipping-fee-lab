@@ -2,7 +2,7 @@
 
 ## Prompts used
 
-The five prompts below are condensed from the build guide.
+I used Codex to build and check the lab. These are the five prompts in brief.
 
 1. Plan the smallest standard-library exercise and identify assumptions and risks.
 2. Challenge the plan, then build a deliberately messy shipping function, a frozen copy and six examples.
@@ -15,8 +15,7 @@ The five prompts below are condensed from the build guide.
 The initial exercise used an order dictionary and illustrative fees. The follow-up
 guide specified four arguments, exact rates and a package layout. It replaced the
 earlier baseline. The learner still owns the additional tests and the refactor.
-The supplied scope and guide were available, but there was no separate company
-brief to audit.
+I checked the finished lab against the take-home brief when it arrived.
 
 ## What went wrong
 
@@ -37,6 +36,10 @@ with a GitHub no-reply address.
   1,999 and 2,000 for each destination and speed, including rejected combinations.
 - A fresh local Windows clone through environment creation, examples, tests and
   comparison took 18.3 seconds with Python 3.11.9. This excludes agent setup.
+- The same setup from the public repository took 17.8 seconds. In a separate
+  practice clone, I committed three more tests before simplifying the weight
+  checks. All five tests passed and all 10,960 comparisons matched. The public
+  exercise keeps the two starter tests so learners can make that change themselves.
 - Reviewed tracked files and Git history for personal data, credential patterns
   and the private brief. The brief is ignored.
 

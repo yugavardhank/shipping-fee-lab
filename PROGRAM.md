@@ -6,6 +6,8 @@ Choose two comparable untested functions per developer. Match their branch
 counts, input ranges and error cases. Give each developer one in week 0 and
 reserve the other for week 4. Use the same time limit and access to tools.
 Freeze both originals and prepare independent comparison cases before work starts.
+For the week 3 comparison, record how many rounds of changes reviewers request
+on similar backlog items in week 0.
 
 | Week | Practice | Evidence to review |
 | --- | --- | --- |
